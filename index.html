@@ -1,91 +1,1627 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b14" />
 
-    <title>My Live Website</title>
+  <!-- SEO -->
+  <title>RCHS — AI-Powered Productivity for Modern Teams</title>
+  <meta name="description" content="RCHS is an AI-powered workspace that helps modern teams plan, build, and ship faster. Beautiful by default. Intelligent by design." />
+  <meta name="keywords" content="AI productivity, team workspace, project management, collaboration, RCHS" />
+  <meta name="author" content="RCHS" />
+  <meta name="robots" content="index, follow" />
 
-    <meta name="description"
-          content="Welcome to my website.">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RCHS — AI-Powered Productivity for Modern Teams" />
+  <meta property="og:description" content="Plan, build, and ship faster with an intelligent workspace designed for modern teams." />
+  <meta property="og:image" content="https://rchs.example.com/og-image.png" />
+  <meta property="og:url" content="https://rchs.example.com" />
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RCHS — AI-Powered Productivity" />
+  <meta name="twitter:description" content="Plan, build, and ship faster with an intelligent workspace." />
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-        }
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M20 44 V20 h6 l10 14 V20 h6 v24 h-6 L26 30 v14z' fill='white'/></svg>" />
 
-        header {
-            padding: 25px;
-            text-align: center;
-            background: #17243a;
-        }
+  <style>
+    /* ---------- DESIGN TOKENS ---------- */
+    :root {
+      --bg: #0b0b14;
+      --bg-soft: #11111d;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f8;
+      --text-dim: #b4b4c4;
+      --text-muted: #8a8a9c;
+      --primary: #a78bfa;
+      --primary-2: #22d3ee;
+      --primary-3: #f472b6;
+      --accent: #fbbf24;
+      --success: #34d399;
+      --danger: #f87171;
+      --shadow-lg: 0 30px 60px -20px rgba(167, 139, 250, 0.25);
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --maxw: 1200px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
 
-        main {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-        }
+    [data-theme="light"] {
+      --bg: #fafaff;
+      --bg-soft: #ffffff;
+      --surface: rgba(17, 17, 29, 0.03);
+      --surface-strong: rgba(17, 17, 29, 0.06);
+      --border: rgba(17, 17, 29, 0.08);
+      --border-strong: rgba(17, 17, 29, 0.14);
+      --text: #0f0f1a;
+      --text-dim: #3a3a4a;
+      --text-muted: #6a6a7a;
+      --shadow-lg: 0 30px 60px -20px rgba(17, 17, 29, 0.15);
+    }
 
-        h1 {
-            font-size: clamp(36px, 8vw, 60px);
-        }
+    /* ---------- RESET ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+    p { margin: 0; }
+    ul { list-style: none; padding: 0; margin: 0; }
 
-        p {
-            color: #b8c4d9;
-            line-height: 1.7;
-        }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
 
-        .button {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 14px 28px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-        }
+    /* ---------- UTILITIES ---------- */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 50%, var(--primary-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+    .section {
+      padding: 120px 0;
+      position: relative;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 20px 0 16px;
+    }
+    .section-head p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+    }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #8996aa;
-        }
-    </style>
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      white-space: nowrap;
+      position: relative;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: #0b0b14;
+      box-shadow: 0 10px 30px -10px rgba(167, 139, 250, 0.6);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(167, 139, 250, 0.8); }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--surface-strong); transform: translateY(-2px); }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background var(--transition), border-color var(--transition), backdrop-filter var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom-color: var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid; place-items: center;
+      box-shadow: 0 8px 24px -8px rgba(167, 139, 250, 0.6);
+    }
+    .brand-mark svg { width: 18px; height: 18px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 14.5px;
+      color: var(--text-dim);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-toggle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .theme-toggle:hover { background: var(--surface-strong); transform: rotate(20deg); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .icon-sun { display: none; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    .menu-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .menu-toggle span {
+      position: absolute;
+      left: 10px; right: 10px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform var(--transition), top var(--transition), opacity var(--transition);
+    }
+    .menu-toggle span:nth-child(1) { top: 13px; }
+    .menu-toggle span:nth-child(2) { top: 19px; }
+    .menu-toggle span:nth-child(3) { top: 25px; }
+    .menu-toggle.active span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      transform: translateY(-110%);
+      transition: transform var(--transition);
+      z-index: 99;
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      display: block;
+      padding: 14px 0;
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: 0; }
+    .mobile-menu .btn { width: 100%; margin-top: 16px; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: float 18s ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--primary); top: -150px; left: -100px; }
+    .orb-2 { width: 420px; height: 420px; background: var(--primary-2); top: 100px; right: -120px; animation-delay: -6s; }
+    .orb-3 { width: 360px; height: 360px; background: var(--primary-3); bottom: -120px; left: 30%; animation-delay: -12s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.05); }
+      66% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      opacity: 0.4;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin: 24px 0 20px;
+      letter-spacing: -0.03em;
+    }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      color: var(--text-dim);
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .hero-meta .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-meta svg { width: 14px; height: 14px; color: var(--success); }
+
+    /* Hero preview card */
+    .hero-preview {
+      margin: 80px auto 0;
+      max-width: 1000px;
+      position: relative;
+      z-index: 1;
+    }
+    .preview-window {
+      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-bar .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #ff5f57;
+    }
+    .preview-bar .dot:nth-child(2) { background: #febc2e; }
+    .preview-bar .dot:nth-child(3) { background: #28c840; }
+    .preview-bar .url {
+      margin-left: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      background: var(--surface);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .preview-body {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      min-height: 340px;
+    }
+    .preview-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preview-sidebar .item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-sidebar .item.active {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(34, 211, 238, 0.1));
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .preview-sidebar .item svg { width: 14px; height: 14px; }
+    .preview-main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .task-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .task-card .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .tag.purple { background: rgba(167, 139, 250, 0.2); color: var(--primary); }
+    .tag.cyan { background: rgba(34, 211, 238, 0.2); color: var(--primary-2); }
+    .tag.pink { background: rgba(244, 114, 182, 0.2); color: var(--primary-3); }
+    .tag.amber { background: rgba(251, 191, 36, 0.2); color: var(--accent); }
+    .task-card h5 { font-size: 13px; margin: 6px 0 10px; font-weight: 600; }
+    .task-card .progress {
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .task-card .progress > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius: 999px;
+    }
+
+    /* ---------- LOGOS ---------- */
+    .logos {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .logos p {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 32px;
+    }
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+    }
+    .logo-row .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+      letter-spacing: -0.02em;
+      transition: opacity var(--transition), color var(--transition);
+    }
+    .logo-row .logo:hover { opacity: 1; color: var(--text); }
+
+    /* ---------- FEATURES ---------- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      position: relative;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(167, 139, 250, 0.08), transparent 40%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(34, 211, 238, 0.15));
+      border: 1px solid var(--border-strong);
+      margin-bottom: 20px;
+    }
+    .feature-icon svg { width: 24px; height: 24px; color: var(--primary); }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .feature-card p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      position: relative;
+    }
+    .step {
+      position: relative;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #0b0b14;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px -10px rgba(167, 139, 250, 0.5);
+    }
+    .step h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .step p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* ---------- STATS ---------- */
+    .stats {
+      padding: 80px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      padding: 48px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(34, 211, 238, 0.05));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+    }
+    .stat { text-align: center; }
+    .stat .num {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat .label {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial {
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .testimonial:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .testimonial .stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+    .testimonial .stars svg { width: 16px; height: 16px; }
+    .testimonial blockquote {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0 0 24px;
+      line-height: 1.6;
+    }
+    .testimonial .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-3));
+      display: grid; place-items: center;
+      font-weight: 700;
+      color: #0b0b14;
+      font-size: 0.95rem;
+    }
+    .author-info .name { font-weight: 600; font-size: 0.95rem; }
+    .author-info .role { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* ---------- PRICING ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .price-card {
+      padding: 36px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: relative;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.1), rgba(34, 211, 238, 0.05));
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #0b0b14;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .price-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .price-card .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 16px 0 4px;
+    }
+    .price-card .price span { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+    .price-card .desc { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
+    .price-card ul { margin-bottom: 28px; }
+    .price-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+    .price-card li svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; margin-top: 3px; }
+    .price-card .btn { width: 100%; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .faq-item[open] { border-color: var(--border-strong); }
+    .faq-item summary {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .chev {
+      width: 24px; height: 24px;
+      display: grid; place-items: center;
+      transition: transform var(--transition);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary .chev { transform: rotate(180deg); color: var(--primary); }
+    .faq-item .answer {
+      padding: 0 24px 20px;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      padding: 100px 0;
+    }
+    .cta-box {
+      position: relative;
+      padding: 72px 48px;
+      text-align: center;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(34, 211, 238, 0.1));
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      top: -250px; left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.3;
+      filter: blur(60px);
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 16px;
+    }
+    .cta-box p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 80px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .socials a {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background var(--transition), transform var(--transition), color var(--transition);
+    }
+    .socials a:hover { background: var(--surface-strong); transform: translateY(-2px); color: var(--primary); }
+    .socials svg { width: 16px; height: 16px; }
+    .footer-col h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ---------- BACK TO TOP ---------- */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #0b0b14;
+      display: grid; place-items: center;
+      box-shadow: 0 10px 30px -10px rgba(167, 139, 250, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 90;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-4px); }
+    .back-to-top svg { width: 20px; height: 20px; }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-toggle { display: block; }
+      .section { padding: 80px 0; }
+      .hero { padding: 130px 0 80px; }
+      .preview-body { grid-template-columns: 1fr; }
+      .preview-sidebar { flex-direction: row; overflow-x: auto; }
+      .preview-sidebar .item { white-space: nowrap; }
+      .preview-main { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .cta-box { padding: 56px 28px; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 18px; }
+      .preview-main { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-grid { padding: 32px 20px; }
+      .hero-preview { margin-top: 56px; }
+      .preview-body { padding: 20px; }
+      .back-to-top { bottom: 18px; right: 18px; }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
-
 <body>
 
-    <header>
-        <h2>My Website</h2>
-    </header>
-
-    <main>
-        <h1>Welcome to My Website</h1>
-
-        <p>
-            My new website is officially online.
-            Explore and discover what I have to offer.
-        </p>
-
-        <a href="mailto:hello@example.com" class="button">
-            Contact Me
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="RCHS home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0b0b14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19V5h2l6 9V5h2v14h-2l-6-9v9z"/>
+            </svg>
+          </span>
+          <span>RCHS</span>
         </a>
-    </main>
 
-    <footer>
-        &copy; 2026 My Website. All rights reserved.
-    </footer>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#testimonials">Customers</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
 
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="#pricing" class="btn btn-primary">Get started</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#testimonials">Customers</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing" class="btn btn-primary">Get started</a>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="eyebrow"><span class="dot"></span> New · RCHS AI 2.0 is live</span>
+        <h1 id="hero-title">
+          The workspace that <span class="gradient-text">thinks with you.</span>
+        </h1>
+        <p class="lead">
+          RCHS unifies tasks, docs, and goals in one intelligent surface — so your team can plan, build, and ship without the noise.
+        </p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#how" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch demo
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Free 14-day trial
+          </span>
+          <span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No credit card required
+          </span>
+          <span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cancel anytime
+          </span>
+        </div>
+
+        <!-- Preview window -->
+        <div class="hero-preview reveal">
+          <div class="preview-window">
+            <div class="preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="url">app.rchs.io/workspace</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-sidebar">
+                <div class="item active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  Dashboard
+                </div>
+                <div class="item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  Tasks
+                </div>
+                <div class="item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Docs
+                </div>
+                <div class="item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Team
+                </div>
+                <div class="item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  Insights
+                </div>
+              </div>
+              <div class="preview-main">
+                <div class="task-card">
+                  <span class="tag purple">Design</span>
+                  <h5>Onboarding flow v2</h5>
+                  <div class="progress"><span style="width: 72%"></span></div>
+                </div>
+                <div class="task-card">
+                  <span class="tag cyan">Engineering</span>
+                  <h5>API rate limiting</h5>
+                  <div class="progress"><span style="width: 45%"></span></div>
+                </div>
+                <div class="task-card">
+                  <span class="tag pink">Research</span>
+                  <h5>User interview synthesis</h5>
+                  <div class="progress"><span style="width: 90%"></span></div>
+                </div>
+                <div class="task-card">
+                  <span class="tag amber">Marketing</span>
+                  <h5>Q4 launch campaign</h5>
+                  <div class="progress"><span style="width: 30%"></span></div>
+                </div>
+                <div class="task-card">
+                  <span class="tag purple">Design</span>
+                  <h5>Design system tokens</h5>
+                  <div class="progress"><span style="width: 60%"></span></div>
+                </div>
+                <div class="task-card">
+                  <span class="tag cyan">Engineering</span>
+                  <h5>Search index refactor</h5>
+                  <div class="progress"><span style="width: 85%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="logos" aria-label="Trusted by leading teams">
+      <div class="container">
+        <p>Trusted by forward-thinking teams</p>
+        <div class="logo-row">
+          <span class="logo">◆ Northwind</span>
+          <span class="logo">✦ Helios</span>
+          <span class="logo">◉ Orbit Labs</span>
+          <span class="logo">▲ Vertex</span>
+          <span class="logo">❖ Quanta</span>
+          <span class="logo">✧ Lumen</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span> Features</span>
+          <h2 id="features-title">Everything your team needs. <span class="gradient-text">Nothing it doesn't.</span></h2>
+          <p>A thoughtfully crafted toolkit that replaces a dozen scattered apps — built for focus, speed, and clarity.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.5 4.5-3 6v2H8v-2c-1.5-1.5-3-3.5-3-6a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
+            </div>
+            <h3>AI copilot</h3>
+            <p>Draft docs, summarize threads, and surface blockers — all in natural language, right inside your workflow.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3>Flexible views</h3>
+            <p>Boards, lists, timelines, calendars — flip between views without losing a single detail.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Real-time collab</h3>
+            <p>See cursors, comments, and changes as they happen. Work together like you're in the same room.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Enterprise security</h3>
+            <p>SOC 2 Type II, SSO, SCIM, audit logs, and granular permissions — built for teams that take security seriously.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Insights & reporting</h3>
+            <p>Understand where time goes, spot risks early, and celebrate wins with dashboards that update live.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>100+ integrations</h3>
+            <p>Connect Slack, GitHub, Figma, Linear, and more. RCHS fits into your stack — not the other way around.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="how-title" style="background: var(--bg-soft);">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span> How it works</span>
+          <h2 id="how-title">From idea to shipped. <span class="gradient-text">In three steps.</span></h2>
+          <p>No steep learning curve. No configuration marathons. Just a calm, focused workspace.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Capture everything</h3>
+            <p>Drop in tasks, notes, and goals from anywhere. RCHS's AI organizes and links them automatically.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Plan with clarity</h3>
+            <p>Turn ideas into roadmaps. Assign owners, set milestones, and see dependencies before they bite.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Ship with confidence</h3>
+            <p>Track progress in real time. Celebrate wins, learn from blockers, and keep momentum going.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Company statistics">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat">
+            <div class="num" data-count="12000">0</div>
+            <div class="label">Teams worldwide</div>
+          </div>
+          <div class="stat">
+            <div class="num" data-count="98">0</div>
+            <div class="label">% customer satisfaction</div>
+          </div>
+          <div class="stat">
+            <div class="num" data-count="40">0</div>
+            <div class="label">% faster shipping</div>
+          </div>
+          <div class="stat">
+            <div class="num" data-count="150">0</div>
+            <div class="label">Countries served</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span> Loved by teams</span>
+          <h2 id="testimonials-title">Don't take our word for it. <span class="gradient-text">Take theirs.</span></h2>
+          <p>Teams at every stage use RCHS to do their best work.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"RCHS replaced four tools for us. Our team finally has one source of truth — and it actually feels good to use."</blockquote>
+            <div class="author">
+              <div class="avatar">SK</div>
+              <div class="author-info">
+                <div class="name">Sara Kim</div>
+                <div class="role">Head of Product · Northwind</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"The AI copilot is the real deal. It drafts specs, summarizes standups, and surfaces risks before they snowball."</blockquote>
+            <div class="author">
+              <div class="avatar">MR</div>
+              <div class="author-info">
+                <div class="name">Marco Reyes</div>
+                <div class="role">Engineering Lead · Helios</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"We onboarded 40 people in a single afternoon. The UI is so intuitive it practically teaches itself."</blockquote>
+            <div class="author">
+              <div class="avatar">AP</div>
+              <div class="author-info">
+                <div class="name">Aisha Patel</div>
+                <div class="role">COO · Orbit Labs</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title" style="background: var(--bg-soft);">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span> Pricing</span>
+          <h2 id="pricing-title">Simple pricing. <span class="gradient-text">Serious value.</span></h2>
+          <p>Start free. Upgrade when you're ready. No surprise fees — ever.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3>Starter</h3>
+            <p class="desc">For individuals getting started.</p>
+            <div class="price">$0<span>/month</span></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 3 projects</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Basic AI assistance</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Community support</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 1 GB storage</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">Get started</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <h3>Team</h3>
+            <p class="desc">For growing teams that move fast.</p>
+            <div class="price">$12<span>/user/mo</span></div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited projects</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full AI copilot</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Advanced integrations</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 100 GB storage</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Start free trial</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Enterprise</h3>
+            <p class="desc">For organizations at scale.</p>
+            <div class="price">Custom</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Team</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> SSO, SCIM, audit logs</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated success manager</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom SLAs</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited storage</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">Contact sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span> FAQ</span>
+          <h2 id="faq-title">Questions? <span class="gradient-text">We've got answers.</span></h2>
+          <p>Everything you need to know to get started with RCHS.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>
+              Is there really a free plan?
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </summary>
+            <div class="answer">Yes. Our Starter plan is free forever — no credit card required, no time limit. It's perfect for individuals or small side projects.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              Can I import data from other tools?
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </summary>
+            <div class="answer">Absolutely. RCHS supports one-click imports from Notion, Asana, Trello, Jira, Linear, and CSV files. Most teams are fully migrated in under an hour.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              Is my data secure?
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </summary>
+            <div class="answer">Security is foundational. We're SOC 2 Type II certified, encrypt data at rest and in transit, and offer SSO, SCIM, and detailed audit logs on Team and Enterprise plans.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              Can I cancel anytime?
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </summary>
+            <div class="answer">Yes. There are no long-term contracts. Cancel from your account settings with one click — you'll keep access until the end of your billing period.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              Do you offer discounts for nonprofits or education?
+              <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </summary>
+            <div class="answer">Yes. We offer 50% off for verified nonprofits and free Team plans for accredited educational institutions. Reach out to our team to apply.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="eyebrow"><span class="dot"></span> Ready when you are</span>
+          <h2 id="cta-title">Your team's best work <span class="gradient-text">starts today.</span></h2>
+          <p>Join thousands of teams using RCHS to plan, build, and ship with clarity and calm.</p>
+          <div class="hero-cta">
+            <a href="#pricing" class="btn btn-primary">
+              Start free trial
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#features" class="btn btn-ghost">Explore features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0b0b14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 19V5h2l6 9V5h2v14h-2l-6-9v9z"/>
+              </svg>
+            </span>
+            <span>RCHS</span>
+          </a>
+          <p>The intelligent workspace for modern teams. Plan, build, and ship — with clarity.</p>
+          <div class="socials">
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.8c-.7.3-1.5.6-2.4.7.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.8-.8-1.9-1.3-3.1-1.3-2.4 0-4.3 1.9-4.3 4.3 0 .3 0 .7.1 1C7.9 9 4.7 7.3 2.6 4.7c-.4.6-.6 1.3-.6 2.1 0 1.5.8 2.8 1.9 3.6-.7 0-1.4-.2-2-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.4.1-.7.2-1.1.2-.3 0-.5 0-.8-.1.5 1.7 2.1 2.9 3.9 2.9-1.4 1.1-3.2 1.8-5.2 1.8H2c1.9 1.2 4.1 1.9 6.5 1.9 7.8 0 12.1-6.5 12.1-12.1v-.6c.8-.6 1.5-1.3 2.1-2.1z"/></svg>
+            </a>
+            <a href="#" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V8h3v11zM6.5 6.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-5.5c0-1.4-.5-2.3-1.7-2.3s-1.9.9-1.9 2.3V19h-3V8h3v1.5c.5-.9 1.6-1.8 3.3-1.8 2.3 0 3.3 1.5 3.3 4.1V19z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#how">Integrations</a></li>
+            <li><a href="#how">Changelog</a></li>
+            <li><a href="#how">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#faq">Help center</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Guides</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 RCHS, Inc. All rights reserved.</div>
+        <div>Made with care for teams everywhere.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script>
+    /* ---------- THEME TOGGLE ---------- */
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('rchs-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = stored || (prefersDark ? 'dark' : 'light');
+      root.setAttribute('data-theme', initial);
+
+      toggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('rchs-theme', next);
+      });
+    })();
+
+    /* ---------- MOBILE MENU ---------- */
+    (function () {
+      const btn = document.getElementById('menuToggle');
+      const menu = document.getElementById('mobileMenu');
+      const links = menu.querySelectorAll('a');
+
+      const close = () => {
+        btn.classList.remove('active');
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      };
+      const open = () => {
+        btn.classList.add('active');
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.setAttribute('aria-hidden', 'false');
+      };
+
+      btn.addEventListener('click', () => {
+        const isOpen = menu.classList.contains('open');
+        isOpen ? close() : open();
+      });
+      links.forEach(l => l.addEventListener('click', close));
+      window.addEventListener('resize', () => { if (window.innerWidth > 900) close(); });
+    })();
+
+    /* ---------- HEADER SCROLL STATE ---------- */
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const onScroll = () => {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    /* ---------- BACK TO TOP ---------- */
+    (function () {
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 600);
+      }, { passive: true });
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    /* ---------- SCROLL REVEAL ---------- */
+    (function () {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(el => io.observe(el));
+    })();
+
+    /* ---------- STAT COUNTERS ---------- */
+    (function () {
+      const stats = document.querySelectorAll('[data-count]');
+      if (!stats.length) return;
+
+      const animate = (el) => {
+        const target = parseInt(el.dataset.count, 10);
+        const duration = 1600;
+        const start = performance.now();
+        const format = (n) => {
+          if (target >= 1000) return Math.round(n).toLocaleString() + '+';
+          return Math.round(n).toString();
+        };
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = format(target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = format(target);
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animate(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      stats.forEach(el => io.observe(el));
+    })();
+
+    /* ---------- FEATURE CARD CURSOR GLOW ---------- */
+    (function () {
+      const cards = document.querySelectorAll('.feature-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty('--mx', x + '%');
+          card.style.setProperty('--my', y + '%');
+        });
+      });
+    })();
+
+    /* ---------- SMOOTH ANCHOR OFFSET ---------- */
+    (function () {
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href');
+          if (id.length < 2) return;
+          const el = document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          const top = el.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
 </body>
-  </html>
+</html>
